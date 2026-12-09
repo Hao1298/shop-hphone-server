@@ -1,0 +1,70 @@
+@baseUrl = http://localhost:4000
+
+### 1. Kiểm tra server
+GET {{baseUrl}}/api/health
+
+### 2. Lấy tất cả 12 sản phẩm điện thoại HPhone
+GET {{baseUrl}}/api/products
+
+### 3. Tìm kiếm theo từ khóa và danh mục HPhone
+GET {{baseUrl}}/api/products?keyword=Pro&category=iPhone
+
+### 4. Lấy 1 sản phẩm theo ID
+GET {{baseUrl}}/api/products/2
+
+### 5. Thêm sản phẩm mới -> Kỳ vọng 201 Created (chụp ảnh phần này để nộp)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "iPhone 16 Pro 128GB",
+  "price": 28990000,
+  "category": "iPhone",
+  "stock": 10
+}
+
+### 6. Thêm sản phẩm sai dữ liệu -> Kỳ vọng 400 Bad Request
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": -5
+}
+
+### 7. Sửa sản phẩm (PUT) -> Kỳ vọng 200 OK
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "price": 33990000,
+  "stock": 15
+}
+
+### 8. Sửa sản phẩm với price âm -> Kỳ vọng 400 Bad Request
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "price": -1
+}
+
+### 9. Cập nhật tồn kho (PATCH /api/products/:id/stock) -> Kỳ vọng 200 OK
+PATCH {{baseUrl}}/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": 20
+}
+
+### 10. Lấy danh sách danh mục không trùng -> Kỳ vọng 200 OK
+GET {{baseUrl}}/api/categories
+
+### 11. Xóa sản phẩm (DELETE) -> Kỳ vọng 204 No Content (chụp ảnh phần này để nộp)
+DELETE {{baseUrl}}/api/products/12
+
+### 12. Lấy lại sản phẩm đã xóa -> Kỳ vọng 404 Not Found
+GET {{baseUrl}}/api/products/12
+
+### 13. Gọi route không tồn tại -> Kỳ vọng 404 Not Found
+GET {{baseUrl}}/api/xyz
